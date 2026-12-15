@@ -1,2 +1,25 @@
-# C-_university_project
-Collaborative C++ project developed by university students of Software engineering.
+
+# University C++ Project
+
+## About
+This project is developed by university
+students using C++ programming.
+
+## Features
+- User Login
+- Food Menu
+- Order Management
+- Billing System
+
+## Programming Language
+C++
+
+## Team Members
+1. Muhammad Rafay Hussain 
+2. M Ahsan
+3. Muhammad Huzaifa 
+4. M Ahtisham 
+
+## Purpose
+This project is created as a university
+programming assignment.For practical of programming Fundamental.
