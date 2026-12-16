@@ -18,7 +18,7 @@ C++
 1. Muhammad Rafay Hussain 
 2. Muhammad Ahsan
 3. Muhammad Huzaifa 
-4. M Ahtisham 
+4. Muhammad Ahtasham 
 
 ## Purpose
 This project is created as a university
