@@ -16,7 +16,7 @@ C++
 
 ## Team Members
 1. Muhammad Rafay Hussain 
-2. M Ahsan
+2. Muhammad Ahsan
 3. Muhammad Huzaifa 
 4. M Ahtisham 
 
