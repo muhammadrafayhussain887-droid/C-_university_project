@@ -61,7 +61,7 @@ int main()
                      << restaurantName << "!\n";
                 break;
             default:
-                cout << "\nInvalid choice!\n";
+    cout << "\nInvalid choice!\n";
         }
 
     } while (choice != 3);
