@@ -40,7 +40,54 @@ void buyerPanel()
     cout << "\nWelcome to Buyer Panel!\n";
     cout << "You can order food here.\n";
 }
+void displayMenu()
+{
+    cout << "\n========== FOOD MENU ==========\n";
 
+    cout << left << setw(5) << "No."
+         << setw(20) << "Food"
+         << setw(10) << "Price"
+         << "Stock\n";
+
+    for (int i = 0; i < foodCount; i++)
+    {
+        cout << left << setw(5) << i + 1
+             << setw(20) << foodName[i]
+             << setw(10) << foodPrice[i]
+             << foodStock[i] << endl;
+    }
+}
+
+void addFood()
+{
+    if (foodCount >= MAX_ITEMS)
+    {
+        cout << "Menu is full!\n";
+        return;
+    }
+
+    cout << "Enter food name: ";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin, foodName[foodCount]);
+
+    cout << "Enter price: ";
+    cin >> foodPrice[foodCount];
+
+    cout << "Enter stock quantity: ";
+    cin >> foodStock[foodCount];
+
+    if (foodName[foodCount].empty() ||
+        foodPrice[foodCount] <= 0 ||
+        foodStock[foodCount] < 0)
+    {
+        cout << "Invalid information. Food not added.\n";
+        return;
+    }
+
+    foodCount++;
+
+    cout << "Food added successfully!\n";
+}
 // Seller panel
 void sellerPanel()
  {
