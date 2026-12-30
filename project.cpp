@@ -100,7 +100,98 @@ void addOrder()
 
     cout << "Food added to order successfully!\n";
 }
+void viewOrder()
+{
+    if (orderCount == 0)
+    {
+        cout << "\nYour order is empty!\n";
+        return;
+    }
 
+    cout << "\n========== YOUR ORDER ==========\n";
+
+    for (int i = 0; i < orderCount; i++)
+    {
+        int index = orderItem[i];
+
+        cout << i + 1 << ". "
+             << foodName[index]
+             << " | Quantity: " << orderQuantity[i]
+             << " | Price: " << foodPrice[index]
+             << " | Total: "
+             << foodPrice[index] * orderQuantity[i]
+             << endl;
+    }
+}
+
+void updateOrder()
+{
+    viewOrder();
+
+    if (orderCount == 0)
+        return;
+
+    int number, quantity;
+
+    cout << "Enter order number to update: ";
+    cin >> number;
+
+    if (number < 1 || number > orderCount)
+    {
+        cout << "Invalid order number!\n";
+        return;
+    }
+
+    int index = orderItem[number - 1];
+
+    cout << "Enter new quantity: ";
+    cin >> quantity;
+
+    if (quantity <= 0 || quantity > foodStock[index])
+    {
+        cout << "Invalid quantity!\n";
+        return;
+    }
+
+    orderQuantity[number - 1] = quantity;
+
+    cout << "Order updated successfully!\n";
+}
+
+void removeOrder()
+{
+    viewOrder();
+
+    if (orderCount == 0)
+        return;
+
+    int number;
+
+    cout << "Enter order number to remove: ";
+    cin >> number;
+
+    if (number < 1 || number > orderCount)
+    {
+        cout << "Invalid order number!\n";
+        return;
+    }
+
+    for (int i = number - 1; i < orderCount - 1; i++)
+    {
+        orderItem[i] = orderItem[i + 1];
+        orderQuantity[i] = orderQuantity[i + 1];
+    }
+
+    orderCount--;
+
+    cout << "Item removed from order!\n";
+}
+
+void clearOrder()
+{
+    orderCount = 0;
+    cout << "Your order has been cleared!\n";
+}
 void buyerPanel()
 {
     int choice;
