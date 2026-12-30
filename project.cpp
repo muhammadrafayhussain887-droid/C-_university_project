@@ -20,6 +20,10 @@ int foodStock[MAX_ITEMS] = {20, 15, 30, 20};
 
 int foodCount = 4;
 
+int orderItem[50];
+int orderQuantity[50];
+int orderCount = 0;
+
 // Main menu
 void showMainMenu() {
 
