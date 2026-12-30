@@ -264,7 +264,8 @@ void buyerPanel()
         cout << "4. Update Order\n";
         cout << "5. Remove Item\n";
         cout << "6. Clear Order\n";
-        cout << "7. Return to Main Menu\n";
+        cout << "7. Generate Bill\n";
+        cout << "8. Return to Main Menu\n";
         cout << "Enter choice: ";
         cin >> choice;
 
@@ -276,11 +277,12 @@ void buyerPanel()
             case 4: updateOrder(); break;
             case 5: removeOrder(); break;
             case 6: clearOrder(); break;
-            case 7: break;
+            case 7: generateBill(); break;
+            case 8: break;
             default: cout << "Invalid choice!\n";
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 }
 void displayMenu()
 {
