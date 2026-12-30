@@ -192,6 +192,65 @@ void clearOrder()
     orderCount = 0;
     cout << "Your order has been cleared!\n";
 }
+void generateBill()
+{
+    if (orderCount == 0)
+    {
+        cout << "Your order is empty!\n";
+        return;
+    }
+
+    int subtotal = 0;
+
+    cout << "\n========== " << restaurantName << " ==========\n";
+    cout << "              CUSTOMER BILL\n";
+
+    cout << left << setw(20) << "Food"
+         << setw(10) << "Qty"
+         << setw(10) << "Price"
+         << "Total\n";
+
+    for (int i = 0; i < orderCount; i++)
+    {
+        int index = orderItem[i];
+
+        if (orderQuantity[i] > foodStock[index])
+        {
+            cout << "Insufficient stock for "
+                 << foodName[index] << endl;
+            return;
+        }
+
+        int total = foodPrice[index] * orderQuantity[i];
+        subtotal += total;
+
+        cout << left << setw(20) << foodName[index]
+             << setw(10) << orderQuantity[i]
+             << setw(10) << foodPrice[index]
+             << total << endl;
+    }
+
+    double discount = 0;
+
+    if (subtotal >= 2000)
+        discount = subtotal * 0.10;
+
+    double finalBill = subtotal - discount;
+
+    cout << "\nSubtotal: Rs. " << subtotal;
+    cout << "\nDiscount: Rs. " << discount;
+    cout << "\nFinal Bill: Rs. " << finalBill << endl;
+
+    for (int i = 0; i < orderCount; i++)
+    {
+        int index = orderItem[i];
+        foodStock[index] -= orderQuantity[i];
+    }
+
+    orderCount = 0;
+
+    cout << "\nBill generated successfully!\n";
+}
 void buyerPanel()
 {
     int choice;
