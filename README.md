@@ -6,8 +6,8 @@ This project is developed by university
 students using C++ programming.
 
 ## Features
--Seller panel
--Buyer Panel
+1) Seller panel
+2) Buyer Panel
 
 
 
