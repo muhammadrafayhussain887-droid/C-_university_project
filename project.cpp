@@ -22,7 +22,8 @@ int foodCount = 4;
 int orderItem[50];
 int orderQuantity[50];
 int orderCount = 0;
-
+void displayMenu();
+void saveMenu();
 // Main menu
 void showMainMenu() {
 
