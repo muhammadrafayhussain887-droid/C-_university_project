@@ -102,9 +102,27 @@ void addOrder()
 }
 
 void buyerPanel()
- {
-    cout << "\nWelcome to Buyer Panel!\n";
-    cout << "You can order food here.\n";
+{
+    int choice;
+
+    do
+    {
+        cout << "\n========== BUYER PANEL ==========\n";
+        cout << "1. Display Menu\n";
+        cout << "2. Add Food to Order\n";
+        cout << "3. Return to Main Menu\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1: displayMenu(); break;
+            case 2: addOrder(); break;
+            case 3: break;
+            default: cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 3);
 }
 void displayMenu()
 {
