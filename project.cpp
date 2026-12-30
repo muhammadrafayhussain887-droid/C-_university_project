@@ -2,6 +2,8 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <stream>
+#include <limits>
 using namespace std;
 // Restaurant information
 string restaurantName = "ABC Restaurant";
