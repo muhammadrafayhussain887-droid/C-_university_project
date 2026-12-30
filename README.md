@@ -6,10 +6,11 @@ This project is developed by university
 students using C++ programming.
 
 ## Features
-- User Login
-- Food Menu
-- Order Management
-- Billing System
+Seller panel
+Buyer Panel
+
+
+
 
 ## Programming Language
 C++
