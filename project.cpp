@@ -6,7 +6,19 @@
 #include <limits>
 using namespace std;
 // Restaurant information
-string restaurantName = "ABC Restaurant";
+string restaurantName = "ABC
+ Restaurant";
+
+const int MAX_ITEMS = 50;
+
+string foodName[MAX_ITEMS] = {
+    "Burger", "Pizza", "Fries", "Sandwich"
+};
+
+int foodPrice[MAX_ITEMS] = {500, 1000, 300, 400};
+int foodStock[MAX_ITEMS] = {20, 15, 30, 20};
+
+int foodCount = 4;
 
 // Main menu
 void showMainMenu() {
