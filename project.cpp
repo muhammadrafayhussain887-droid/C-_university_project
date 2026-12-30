@@ -90,9 +90,37 @@ void addFood()
 }
 // Seller panel
 void sellerPanel()
- {
-    cout << "\nWelcome to Seller Panel!\n";
-    cout << "You can manage restaurant here.\n";
+{
+    int choice;
+
+    do
+    {
+        cout << "\n========== SELLER PANEL ==========\n";
+        cout << "1. Display Food Menu\n";
+        cout << "2. Add New Food\n";
+        cout << "3. Return to Main Menu\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                displayMenu();
+                break;
+
+            case 2:
+                addFood();
+                break;
+
+            case 3:
+                cout << "Returning...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 3);
 }
 
 // Main function
