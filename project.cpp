@@ -2,7 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
-#include <stream>
+#include <fstream>
 #include <limits>
 using namespace std;
 // Restaurant information
