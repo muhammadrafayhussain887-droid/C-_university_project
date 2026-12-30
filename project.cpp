@@ -403,7 +403,7 @@ void addFood()
     }
 
     foodCount++;
-
+saveMenu();
     cout << "Food added successfully!\n";
 }
 void changePrice()
@@ -430,6 +430,7 @@ void changePrice()
     }
 
     cout << "Price updated successfully!\n";
+ saveMenu();
 }
 
 void removeFood()
@@ -454,7 +455,7 @@ void removeFood()
     }
 
     foodCount--;
-
+saveMenu();
     cout << "Food removed successfully!\n";
 }
 // Seller panel
