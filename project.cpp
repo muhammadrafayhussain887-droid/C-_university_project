@@ -88,6 +88,57 @@ void addFood()
 
     cout << "Food added successfully!\n";
 }
+void changePrice()
+{
+    displayMenu();
+
+    int number;
+    cout << "\nEnter food number to change price: ";
+    cin >> number;
+
+    if (number < 1 || number > foodCount)
+    {
+        cout << "Invalid food number!\n";
+        return;
+    }
+
+    cout << "Enter new price: ";
+    cin >> foodPrice[number - 1];
+
+    if (foodPrice[number - 1] <= 0)
+    {
+        cout << "Invalid price!\n";
+        return;
+    }
+
+    cout << "Price updated successfully!\n";
+}
+
+void removeFood()
+{
+    displayMenu();
+
+    int number;
+    cout << "\nEnter food number to remove: ";
+    cin >> number;
+
+    if (number < 1 || number > foodCount)
+    {
+        cout << "Invalid food number!\n";
+        return;
+    }
+
+    for (int i = number - 1; i < foodCount - 1; i++)
+    {
+        foodName[i] = foodName[i + 1];
+        foodPrice[i] = foodPrice[i + 1];
+        foodStock[i] = foodStock[i + 1];
+    }
+
+    foodCount--;
+
+    cout << "Food removed successfully!\n";
+}
 // Seller panel
 void sellerPanel()
 {
