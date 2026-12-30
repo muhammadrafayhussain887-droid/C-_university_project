@@ -149,29 +149,23 @@ void sellerPanel()
         cout << "\n========== SELLER PANEL ==========\n";
         cout << "1. Display Food Menu\n";
         cout << "2. Add New Food\n";
-        cout << "3. Return to Main Menu\n";
+        cout << "3. Change Food Price\n";
+        cout << "4. Remove Food\n";
+        cout << "5. Return to Main Menu\n";
         cout << "Enter choice: ";
         cin >> choice;
 
         switch (choice)
         {
-            case 1:
-                displayMenu();
-                break;
-
-            case 2:
-                addFood();
-                break;
-
-            case 3:
-                cout << "Returning...\n";
-                break;
-
-            default:
-                cout << "Invalid choice!\n";
+            case 1: displayMenu(); break;
+            case 2: addFood(); break;
+            case 3: changePrice(); break;
+            case 4: removeFood(); break;
+            case 5: break;
+            default: cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 5);
 }
 
 // Main function
