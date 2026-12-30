@@ -251,6 +251,49 @@ void generateBill()
 
     cout << "\nBill generated successfully!\n";
 }
+void saveMenu()
+{
+    ofstream file("menu.txt");
+
+    for (int i = 0; i < foodCount; i++)
+    {
+        file << foodName[i] << "|"
+             << foodPrice[i] << "|"
+             << foodStock[i] << endl;
+    }
+
+    file.close();
+}
+
+void loadMenu()
+{
+    ifstream file("menu.txt");
+
+    if (!file)
+        return;
+
+    string name;
+    int price, stock;
+    foodCount = 0;
+
+    while (getline(file, name, '|') &&
+           file >> price)
+    {
+        file.ignore();
+        file >> stock;
+        file.ignore();
+
+        if (foodCount < MAX_ITEMS)
+        {
+            foodName[foodCount] = name;
+            foodPrice[foodCount] = price;
+            foodStock[foodCount] = stock;
+            foodCount++;
+        }
+    }
+
+    file.close();
+}
 void buyerPanel()
 {
     int choice;
