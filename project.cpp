@@ -201,7 +201,11 @@ void buyerPanel()
         cout << "\n========== BUYER PANEL ==========\n";
         cout << "1. Display Menu\n";
         cout << "2. Add Food to Order\n";
-        cout << "3. Return to Main Menu\n";
+        cout << "3. View Order\n";
+        cout << "4. Update Order\n";
+        cout << "5. Remove Item\n";
+        cout << "6. Clear Order\n";
+        cout << "7. Return to Main Menu\n";
         cout << "Enter choice: ";
         cin >> choice;
 
@@ -209,11 +213,15 @@ void buyerPanel()
         {
             case 1: displayMenu(); break;
             case 2: addOrder(); break;
-            case 3: break;
+            case 3: viewOrder(); break;
+            case 4: updateOrder(); break;
+            case 5: removeOrder(); break;
+            case 6: clearOrder(); break;
+            case 7: break;
             default: cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 7);
 }
 void displayMenu()
 {
