@@ -202,14 +202,6 @@ void generateBill()
 
     int subtotal = 0;
 
-    cout << "\n========== " << restaurantName << " ==========\n";
-    cout << "              CUSTOMER BILL\n";
-
-    cout << left << setw(20) << "Food"
-         << setw(10) << "Qty"
-         << setw(10) << "Price"
-         << "Total\n";
-
     for (int i = 0; i < orderCount; i++)
     {
         int index = orderItem[i];
@@ -221,13 +213,7 @@ void generateBill()
             return;
         }
 
-        int total = foodPrice[index] * orderQuantity[i];
-        subtotal += total;
-
-        cout << left << setw(20) << foodName[index]
-             << setw(10) << orderQuantity[i]
-             << setw(10) << foodPrice[index]
-             << total << endl;
+        subtotal += foodPrice[index] * orderQuantity[i];
     }
 
     double discount = 0;
@@ -237,19 +223,64 @@ void generateBill()
 
     double finalBill = subtotal - discount;
 
-    cout << "\nSubtotal: Rs. " << subtotal;
-    cout << "\nDiscount: Rs. " << discount;
-    cout << "\nFinal Bill: Rs. " << finalBill << endl;
+    cout << "\n========== CUSTOMER BILL ==========\n";
 
     for (int i = 0; i < orderCount; i++)
     {
         int index = orderItem[i];
+
+        cout << foodName[index]
+             << " | Quantity: " << orderQuantity[i]
+             << " | Total: "
+             << foodPrice[index] * orderQuantity[i]
+             << endl;
+    }
+
+    cout << "\nSubtotal: Rs. " << subtotal;
+    cout << "\nDiscount: Rs. " << discount;
+    cout << "\nFinal Bill: Rs. " << finalBill << endl;
+
+    int transactionID = 1;
+    ifstream oldSales("sales.txt");
+    string line;
+
+    while (getline(oldSales, line))
+        transactionID++;
+
+    oldSales.close();
+
+    ofstream salesFile("sales.txt", ios::app);
+
+    salesFile << transactionID << "|"
+              << subtotal << "|"
+              << discount << "|"
+              << finalBill << endl;
+
+    salesFile.close();
+
+    ofstream orderFile("orders.txt", ios::app);
+
+    for (int i = 0; i < orderCount; i++)
+    {
+        int index = orderItem[i];
+
+        orderFile << transactionID << "|"
+                  << foodName[index] << "|"
+                  << orderQuantity[i] << "|"
+                  << foodPrice[index] << "|"
+                  << foodPrice[index] * orderQuantity[i]
+                  << endl;
+
         foodStock[index] -= orderQuantity[i];
     }
 
+    orderFile.close();
+
+    saveMenu();
+
     orderCount = 0;
 
-    cout << "\nBill generated successfully!\n";
+    cout << "\nBill and transaction saved successfully!\n";
 }
 void saveMenu()
 {
