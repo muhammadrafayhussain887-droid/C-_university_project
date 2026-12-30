@@ -490,6 +490,7 @@ void sellerPanel()
 // Main function
 int main() 
 {
+ loadMenu();
     int choice;
 
     do 
