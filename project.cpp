@@ -39,6 +39,68 @@ void showMainMenu() {
 }
 
 // Buyer panel
+
+void addOrder()
+{
+    displayMenu();
+
+    int number, quantity;
+
+    cout << "\nEnter food number: ";
+    cin >> number;
+
+    if (number < 1 || number > foodCount)
+    {
+        cout << "Invalid food number!\n";
+        return;
+    }
+
+    cout << "Enter quantity: ";
+    cin >> quantity;
+
+    if (quantity <= 0)
+    {
+        cout << "Invalid quantity!\n";
+        return;
+    }
+
+    int index = number - 1;
+
+    if (quantity > foodStock[index])
+    {
+        cout << "Not enough stock available!\n";
+        return;
+    }
+
+    for (int i = 0; i < orderCount; i++)
+    {
+        if (orderItem[i] == index)
+        {
+            if (orderQuantity[i] + quantity > foodStock[index])
+            {
+                cout << "Not enough stock!\n";
+                return;
+            }
+
+            orderQuantity[i] += quantity;
+            cout << "Order quantity updated!\n";
+            return;
+        }
+    }
+
+    if (orderCount >= 50)
+    {
+        cout << "Order is full!\n";
+        return;
+    }
+
+    orderItem[orderCount] = index;
+    orderQuantity[orderCount] = quantity;
+    orderCount++;
+
+    cout << "Food added to order successfully!\n";
+}
+
 void buyerPanel()
  {
     cout << "\nWelcome to Buyer Panel!\n";
