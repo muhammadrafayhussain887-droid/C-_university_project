@@ -6,8 +6,7 @@
 #include <limits>
 using namespace std;
 // Restaurant information
-string restaurantName = "ABC
- Restaurant";
+string restaurantName = "ABC Restaurant";
 
 const int MAX_ITEMS = 50;
 
